@@ -17,10 +17,6 @@ Este é um **experimento de desenvolvimento de UI/UX com o Gemini**. A ideia foi
 - **Histórico:** RAM e swap nos últimos minutos, com botão de pausa
 - **Processos:** por consumo, com busca por nome ou PID, ordenação e limite de linhas
 
-## Um trecho do código
-
-![Cálculo da divisão da memória em meminfo.py](codigo.png)
-
 ## Como rodar
 
 Precisa de Linux e Python 3 (testado com o 3.14). Não há dependências para instalar.
