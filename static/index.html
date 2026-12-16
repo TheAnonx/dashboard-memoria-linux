@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard da Memória</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F5C6E'/%3E%3Crect x='7' y='10' width='18' height='12' rx='2' fill='%23F6F7F5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<div class="page-shell">
+  <header class="topbar">
+    <h1 class="sr-only">Dashboard da Memória</h1>
+    <div class="host-meta">
+      <strong id="host-name">Carregando sistema</strong><span class="meta-sep" aria-hidden="true">·</span>
+      <span id="host-kernel">Linux</span><span class="meta-sep" aria-hidden="true">·</span><time id="last-updated"></time>
+    </div>
+  </header>
+  <main class="main-flow">
+    <div class="error-banner" id="error-banner" role="alert" hidden>
+      <strong>Falha ao coletar telemetria</strong> <span id="error-detail"></span>
+    </div>
+    <section class="band-memory" aria-label="Capacidade e distribuição da memória">
+      <div class="memory-header">
+        <div>
+          <div class="focal-numbers"><strong class="hero-value" id="ram-used-value">—</strong><span class="hero-percent" id="ram-used-percent">—</span></div>
+          <p class="focal-sub" id="ram-capacity-line"></p>
+        </div>
+        <div class="swap-strip">
+          <div class="swap-strip-head"><span class="swap-label">Swap</span><strong class="swap-reading" id="swap-reading">—</strong></div>
+          <div class="swap-track" id="swap-progressbar" role="progressbar" aria-label="Ocupação da swap" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="swap-fill" id="swap-fill"></div></div>
+          <p class="swap-sub" id="swap-sub"></p>
+        </div>
+      </div>
+      <div class="allocation-block">
+        <div class="allocation-bar" aria-hidden="true">
+          <span id="seg-processes" class="seg seg-processes"></span><span id="seg-cache" class="seg seg-cache"></span><span id="seg-kernel" class="seg seg-kernel"></span><span id="seg-free" class="seg seg-free"></span>
+        </div>
+        <dl class="breakdown-legend">
+          <div class="legend-item"><dt><i class="swatch swatch-processes" aria-hidden="true"></i>Processos</dt><dd id="val-processes">—</dd></div>
+          <div class="legend-item"><dt><i class="swatch swatch-cache" aria-hidden="true"></i>Cache e buffers</dt><dd id="val-cache">—</dd></div>
+          <div class="legend-item"><dt><i class="swatch swatch-kernel" aria-hidden="true"></i>Kernel e tabelas</dt><dd id="val-kernel">—</dd></div>
+          <div class="legend-item"><dt><i class="swatch swatch-free" aria-hidden="true"></i>Livre imediata</dt><dd id="val-free">—</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="band-history" aria-labelledby="history-title">
+      <div class="band-head">
+        <div class="band-title-wrap"><h2 id="history-title">Histórico recente</h2>
+          <div class="series-legend"><span class="series-key"><i class="line-sample" aria-hidden="true"></i>RAM</span><span class="series-key"><i class="line-sample line-swap" aria-hidden="true"></i>Swap</span></div>
+        </div>
+        <div class="band-controls"><span class="history-summary" id="history-summary">Aguardando amostras</span><button class="btn-control" id="btn-pause" type="button" aria-pressed="false">Pausar atualização</button></div>
+      </div>
+      <div class="chart-wrap"><svg id="history-svg" viewBox="0 0 960 220" role="img" aria-label="Ocupação de RAM e swap ao longo do tempo"></svg></div>
+    </section>
+    <section class="band-processes" aria-labelledby="processes-title">
+      <div class="band-head">
+        <div class="band-title-wrap"><h2 id="processes-title">Processos por consumo</h2><span class="proc-count" id="proc-count"></span></div>
+        <div class="proc-controls">
+          <label class="sr-only" for="proc-search">Filtrar processo por nome ou identificador</label>
+          <input class="input-control" id="proc-search" type="search" placeholder="Buscar nome ou PID">
+          <label class="sr-only" for="proc-limit">Quantidade exibida</label>
+          <select class="select-control" id="proc-limit"><option value="20">20 processos</option><option value="50">50 processos</option><option value="100">100 processos</option><option value="all">Todos</option></select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="proc-table">
+          <thead><tr>
+            <th scope="col"><button class="sort-btn" data-sort="name">Processo</button></th>
+            <th scope="col" class="num"><button class="sort-btn" data-sort="pid">ID</button></th>
+            <th scope="col">Estado</th>
+            <th scope="col" class="num"><button class="sort-btn active" data-sort="memory">Memória</button></th>
+            <th scope="col" class="num"><button class="sort-btn" data-sort="swap">Swap</button></th>
+            <th scope="col" class="num"><button class="sort-btn" data-sort="percent">Parcela</button></th>
+          </tr></thead>
+          <tbody id="proc-tbody"><tr><td class="empty-cell" colspan="6">Lendo processos ativos…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
